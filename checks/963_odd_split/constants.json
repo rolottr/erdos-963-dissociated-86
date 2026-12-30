@@ -1,0 +1,9 @@
+{
+  "script": "verify.py",
+  "script_sha256": "061cfe0c7bc520b12dfd5fa040f799b42a6242c66fce74a990b5669ecfbcc9a1",
+  "constants": {
+    "size": "47",
+    "edges": "775247",
+    "calls": "28131"
+  }
+}

@@ -1,0 +1,9 @@
+{
+  "script": "verify.py",
+  "script_sha256": "042664f4869dcb346719168eed8319290f28edbdd177ba736110ee3af8965ab0",
+  "constants": {
+    "maximum": "7",
+    "nodes": "5271",
+    "bases": "9053"
+  }
+}

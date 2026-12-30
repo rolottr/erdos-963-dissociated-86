@@ -1,0 +1,13 @@
+{
+  "constants": {
+    "CUTS": "5934",
+    "D5": "5760",
+    "D7": "4354560",
+    "FAMILIES": "25",
+    "ODD7": "141",
+    "PARITY": "201",
+    "RANK7": "225"
+  },
+  "script": "verify_963.py",
+  "script_sha256": "a48137d19e7f3c3d218498e15eb989ce5b8bbc8bd27cc132357cef72cd2e6fd5"
+}

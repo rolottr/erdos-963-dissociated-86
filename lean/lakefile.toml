@@ -1,0 +1,13 @@
+name = "campaign963"
+defaultTargets = ["Bridge963"]
+
+[[require]]
+name = "formal_conjectures"
+git = "https://github.com/google-deepmind/formal-conjectures.git"
+rev = "81b9ece3370fcb843744d41c74fa69ae8a125ac4"
+
+[[lean_lib]]
+name = "Bridge963"
+
+[[lean_lib]]
+name = "Selection963"

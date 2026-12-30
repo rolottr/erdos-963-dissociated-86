@@ -1,0 +1,10 @@
+cff-version: 1.2.0
+message: "Please cite this repository using the metadata below."
+title: "Erdős #963 — Dissociated subsets of real sets"
+type: software
+authors:
+  - given-names: Nicolas Fernando
+    family-names: Martini
+    email: nmartini.dev@gmail.com
+version: 0.2.0
+repository-code: "https://github.com/rolottr/erdos-963-dissociated-86"

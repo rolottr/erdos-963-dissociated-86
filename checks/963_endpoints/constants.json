@@ -1,0 +1,9 @@
+{
+  "script": "verify.py",
+  "script_sha256": "acc2340c445dafa8c75af92442201a812f6fb7343d906638c883197afbdd0c72",
+  "constants": {
+    "rank": "20",
+    "swap": "23 to 1",
+    "nodes": "21176"
+  }
+}

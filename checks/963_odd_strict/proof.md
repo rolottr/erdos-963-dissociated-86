@@ -1,0 +1,23 @@
+# A strict base case for odd selection
+
+For a finite set A of distinct positive odd integers let d(A) be the largest size of a dissociated subset. Write $F_d$ for the largest size when $d(A)\le d$. Here the finite computation gives $F_4=$ <!-- const:maximum -->7<!-- /const -->. This concerns odd integers after the parity reduction, not all positive reals.
+
+The first seven positive odds have an independent four but no independent five. To exclude eight points, assume all five-subsets have a collision. After cancellation the support is even, since all the labels are odd. Positivity and distinctness exclude support sizes one and two. Thus a collision on five labels uses four of them. In increasing order a,b,c,d, its equation must be $d=c+b+a$ or $d=c+b-a$. These are exactly the ten alternatives per five-subset.
+
+Use $g_0$ for the first point and $g_i$ for the difference between successive points. Each gap is strictly positive, the first is odd and all others are even. Substitute these variables into every alternative. Choose a disjunction, branch on each row, and eliminate its pivot from all other rows, including earlier choices. A new pivot row is independent of the earlier ones because all their pivots have already been cleared. Divide nonzero rows by their coefficient gcd. This preserves their zero sets. A row is impossible if its nonzero coefficients have the same sign, or if its first coefficient is odd. The latter follows by reducing the primitive row modulo two. The verifier also tests pairwise sums and differences of the chosen equations after normalization. A zero row among the alternatives satisfies the whole disjunction. An empty disjunction closes the branch. If all disjunctions become satisfied with no contradiction, the verifier fails. All branches close in <!-- const:nodes -->5271<!-- /const --> nodes. No bound on label size is assumed.
+
+## A possible inductive step
+
+If every positive odd set of rank d≥5 could be partitioned into two classes of rank at most d−1 after removing at most one label, then $F_d\le 2F_{d-1}+1$. Starting from seven this would give $F_d\le 2^{d-1}-1$ for every d≥4. The weaker inequality $F_d\le2^{d-1}$ would already suffice for part ii by the [Lean parity reduction](../../lean/README.md).
+
+The verifier supplies concrete partitions after deleting 35 from [the 25-element obstruction](../963_endpoints/proof.md) to two-coloring without deletion and after deleting 45 from the first 45 odd labels. The [rank-seven obstruction](../963_odd_split/proof.md) disproves this proposed inductive step. The numerical recurrence remains undecided.
+
+## A bounded test at the next rank
+
+Take any dissociated five-subset B of positive odd integers with maximum at most 41. At most seven distinct larger positive odd labels can accompany B while keeping the maximum dissociated cardinality at five. This is sharp on $B=\{1,7,11,13,15\}$ with the additional labels $17,19,21,25,29,31,35$. In particular **any sixteen positive odd integers with eighth smallest at most 41 contain a dissociated six**. Select five among the first eight using the strict base case, then apply the bounded test to the last eight. This also applies after dividing the input by its common gcd.
+
+The verifier checks the source digest of [prefix.cpp](prefix.cpp) and compiles it with C++17. Independent Python enumeration agrees that there are <!-- const:bases -->9053<!-- /const --> choices for B. Every additional label must be at most the sum of B and belong to its signed span. Otherwise B extends immediately. The program lists all such larger odd labels by testing intersections of translated subset sums. A candidate list too large for the mask would fail the run.
+
+For each pair of candidates, discard the pair if adjoining it to some four-subset of B yields an independent six. Enumerate increasing sublists of pairwise surviving labels. On adding a third or later label, test it with every five-subset of the earlier labels and B, pruning as soon as an independent six appears. The search fails if any sublist reaches length eight. All subset sums are represented exactly. The largest possible label is $41+39+37+35+33=185$, and no intermediate subset has more than six labels.
+
+For a uniform proof a sufficient further step would be to bound the number of labels above any dissociated d-subset B in a rank-d odd set by $2^{d-2}-1$ for every d≥5. Starting with the strict bound at rank four, the first $2^{d-2}$ labels would then contain such a B, and fewer than $2^{d-2}$ labels would remain. The computation here leaves larger five-subsets and all higher ranks untreated.
